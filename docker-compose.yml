@@ -1,0 +1,21 @@
+version: "3.9"
+services:
+  api:
+    build: .
+    container_name: nlp-text-extractor-api
+    ports:
+      - "8000:8000"
+    environment:
+      - SPACY_MODEL=en_core_web_sm
+      - APP_ENV=dev
+      - EXTRACTIONS_DB_PATH=/app/data/extractions.db
+    volumes:
+      - ./data:/app/data
+  ui:
+    build: .
+    container_name: nlp-text-extractor-ui
+    command: streamlit run streamlit_app.py --server.port=8501 --server.address=0.0.0.0
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
